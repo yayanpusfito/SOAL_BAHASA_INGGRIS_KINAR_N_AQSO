@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ocean Quiz Adventure! 🌊 Kuis Bahasa Inggris Gemoy</title>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['Fredoka', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            oceanDeep: '#004e92',
+            oceanMid: '#0077b6',
+            oceanLight: '#00b4d8',
+            oceanSky: '#90e0ef',
+            coralPink: '#ff6b6b',
+            sunYellow: '#ffd166',
+            seaMint: '#06d6a0',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #00b4d8 0%, #0077b6 38%, #023e8a 78%, #03045e 100%);
+      color: #0f172a;
+      position: relative;
+    }
+
+    h1, h2, h3, .font-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animated Underwater Sunlight Rays */
+    .sun-rays {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.25;
+    }
+    .ray {
+      position: absolute;
+      top: -10%;
+      width: 120px;
+      height: 130vh;
+      background: linear-gradient(180deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 75%);
+      transform-origin: top center;
+      animation: raySway 9s ease-in-out infinite alternate;
+      filter: blur(8px);
+    }
+    .ray:nth-child(1) { left: 8%; transform: rotate(16deg); animation-delay: 0s; width: 110px; }
+    .ray:nth-child(2) { left: 28%; transform: rotate(8deg); animation-delay: -2s; width: 150px; }
+    .ray:nth-child(3) { left: 54%; transform: rotate(-6deg); animation-delay: -4s; width: 130px; }
+    .ray:nth-child(4) { left: 78%; transform: rotate(-16deg); animation-delay: -1s; width: 100px; }
+    @keyframes raySway {
+      0% { opacity: 0.35; transform: rotate(10deg) translateX(-10px); }
+      100% { opacity: 0.7; transform: rotate(-6deg) translateX(25px); }
+    }
+
+    /* Floating Bubbles */
+    .bubbles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.22) 60%, rgba(144,224,239,0.1));
+      border: 1.5px solid rgba(255,255,255,0.55);
+      box-shadow: inset 0 0 8px rgba(255,255,255,0.5);
+      animation: bubbleRise linear infinite;
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+      10% { opacity: 0.85; }
+      50% { transform: translateY(-55vh) translateX(18px) scale(1); }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(-115vh) translateX(-16px) scale(1.1); opacity: 0; }
+    }
+
+    /* Swimming Fish Animations */
+    .fish-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .swim-right {
+      position: absolute;
+      left: -140px;
+      animation: swimRight linear infinite;
+    }
+    .swim-left {
+      position: absolute;
+      right: -140px;
+      animation: swimLeft linear infinite;
+    }
+    @keyframes swimRight {
+      0% { transform: translateX(0) translateY(0px); }
+      25% { transform: translateX(30vw) translateY(-16px); }
+      50% { transform: translateX(60vw) translateY(10px); }
+      75% { transform: translateX(90vw) translateY(-12px); }
+      100% { transform: translateX(calc(100vw + 260px)) translateY(6px); }
+    }
+    @keyframes swimLeft {
+      0% { transform: translateX(0) translateY(0px); }
+      25% { transform: translateX(-30vw) translateY(14px); }
+      50% { transform: translateX(-60vw) translateY(-12px); }
+      75% { transform: translateX(-90vw) translateY(10px); }
+      100% { transform: translateX(calc(-100vw - 260px)) translateY(-8px); }
+    }
+
+    /* Jellyfish float */
+    .jelly-float {
+      position: absolute;
+      animation: jellyBob 6s ease-in-out infinite;
+    }
+    @keyframes jellyBob {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-24px) rotate(3deg); }
+    }
+
+    /* Seaweed Sway */
+    .seaweed-floor {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 110px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .sway {
+      transform-origin: bottom center;
+      animation: swayAnim 4.5s ease-in-out infinite alternate;
+    }
+    .sway-slow {
+      transform-origin: bottom center;
+      animation: swayAnim 6s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes swayAnim {
+      0% { transform: rotate(-7deg); }
+      100% { transform: rotate(8deg); }
+    }
+
+    /* Mascot Floating & Reaction Animations */
+    .mascot-bob {
+      animation: mascotFloat 3.4s ease-in-out infinite;
+    }
+    .mascot-bob-delay {
+      animation: mascotFloat 3.8s ease-in-out infinite;
+      animation-delay: -1.4s;
+    }
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .mascot-happy {
+      animation: mascotJump 0.55s ease-in-out 2;
+    }
+    @keyframes mascotJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-18px) scale(1.08); }
+    }
+    .mascot-oops {
+      animation: mascotShake 0.45s ease-in-out;
+    }
+    @keyframes mascotShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-4deg); }
+      40% { transform: translateX(8px) rotate(4deg); }
+      60% { transform: translateX(-6px) rotate(-2deg); }
+      80% { transform: translateX(6px) rotate(2deg); }
+    }
+
+    /* Tactile Bubble Buttons */
+    .btn-bubble {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.16), 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+    .btn-bubble:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 rgba(15, 23, 42, 0.16), 0 14px 24px rgba(0, 0, 0, 0.16);
+    }
+    .btn-bubble:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.16);
+    }
+
+    /* Quiz Answer States */
+    .opt-correct {
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      border-color: #047857 !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 0 #065f46, 0 10px 20px rgba(16, 185, 129, 0.35) !important;
+    }
+    .opt-wrong {
+      background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+      border-color: #b91c1c !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 0 #991b1b, 0 10px 20px rgba(239, 68, 68, 0.35) !important;
+    }
+    .opt-dim {
+      opacity: 0.65;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 45px rgba(2, 62, 138, 0.32);
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.12); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.45); border-radius: 999px; }
+  </style>
+</head>
+<body class="selection:bg-cyan-200">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Underwater Light Rays -->
+  <div class="sun-rays" aria-hidden="true">
+    <div class="ray"></div>
+    <div class="ray"></div>
+    <div class="ray"></div>
+    <div class="ray"></div>
+  </div>
+
+  <!-- Rising Bubbles Layer -->
+  <div id="bubbles-layer" class="bubbles-layer" aria-hidden="true"></div>
+
+  <!-- Swimming Sea Creatures Layer -->
+  <div class="fish-layer" aria-hidden="true">
+    <!-- Clownfish 1 -->
+    <div class="swim-right" style="top: 14%; animation-duration: 24s; animation-delay: -3s;">
+      <svg width="78" height="46" viewBox="0 0 80 48">
+        <path d="M16 24 L2 10 L4 38 Z" fill="#ff7b00" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="42" cy="24" rx="28" ry="17" fill="#ff7b00"/>
+        <path d="M29 9 Q34 24 29 39 L36 40 Q41 24 36 8 Z" fill="#ffffff"/>
+        <path d="M48 8 Q52 24 48 40 L54 39 Q58 24 54 9 Z" fill="#ffffff"/>
+        <path d="M42 7 Q50 2 55 8" fill="#ff7b00" stroke="#222" stroke-width="1.5"/>
+        <circle cx="60" cy="20" r="3.5" fill="#1e293b"/>
+        <circle cx="61" cy="19" r="1.2" fill="#fff"/>
+        <path d="M64 27 Q68 29 66 31" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Blue Tang Fish -->
+    <div class="swim-left" style="top: 32%; animation-duration: 28s; animation-delay: -10s;">
+      <svg width="84" height="50" viewBox="0 0 84 50">
+        <path d="M68 25 L82 12 L80 38 Z" fill="#ffd166" stroke="#1d4ed8" stroke-width="2"/>
+        <ellipse cx="40" cy="25" rx="30" ry="18" fill="#2563eb"/>
+        <path d="M22 14 Q42 8 60 22 Q45 18 28 24 Z" fill="#0f172a"/>
+        <circle cx="20" cy="21" r="4" fill="#0f172a"/>
+        <circle cx="19" cy="20" r="1.3" fill="#fff"/>
+        <path d="M12 27 Q16 30 20 28" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Cute Yellow Fish -->
+    <div class="swim-right" style="top: 58%; animation-duration: 21s; animation-delay: -12s;">
+      <svg width="64" height="40" viewBox="0 0 64 40">
+        <path d="M14 20 L2 8 L4 32 Z" fill="#f59e0b"/>
+        <ellipse cx="36" cy="20" rx="22" ry="14" fill="#fde047"/>
+        <path d="M26 9 Q31 20 26 31" stroke="#f59e0b" stroke-width="3" fill="none"/>
+        <path d="M36 7 Q41 20 36 33" stroke="#f59e0b" stroke-width="3" fill="none"/>
+        <circle cx="49" cy="17" r="3" fill="#1e293b"/>
+        <circle cx="50" cy="16" r="1" fill="#fff"/>
+      </svg>
+    </div>
+
+    <!-- Pink Jellyfish -->
+    <div class="jelly-float" style="top: 22%; right: 6%; animation-duration: 7s;">
+      <svg width="56" height="72" viewBox="0 0 56 72" opacity="0.88">
+        <path d="M10 30 Q10 6 28 6 Q46 6 46 30 Q37 35 28 30 Q19 35 10 30 Z" fill="#ff9ebb"/>
+        <circle cx="20" cy="18" r="3" fill="#fff" opacity="0.6"/>
+        <circle cx="28" cy="13" r="2" fill="#fff" opacity="0.6"/>
+        <path d="M17 31 Q13 48 18 64" stroke="#ff9ebb" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M28 31 Q33 46 27 68" stroke="#ffc2d4" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M39 31 Q43 48 38 62" stroke="#ff9ebb" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="23" cy="22" r="2" fill="#334155"/>
+        <circle cx="33" cy="22" r="2" fill="#334155"/>
+        <path d="M26 25 Q28 27 30 25" stroke="#334155" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Small Mint Fish -->
+    <div class="swim-left" style="top: 74%; animation-duration: 30s; animation-delay: -5s;">
+      <svg width="58" height="36" viewBox="0 0 58 36">
+        <path d="M46 18 L56 8 L55 28 Z" fill="#06d6a0"/>
+        <ellipse cx="28" cy="18" rx="19" ry="12" fill="#34d399"/>
+        <circle cx="16" cy="15" r="2.8" fill="#0f172a"/>
+        <circle cx="15" cy="14" r="1" fill="#fff"/>
+        <circle cx="30" cy="16" r="2.5" fill="#a7f3d0"/>
+        <circle cx="36" cy="21" r="2" fill="#a7f3d0"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Ocean Floor: Sand, Corals, Seaweed & Starfish -->
+  <div class="seaweed-floor" aria-hidden="true">
+    <svg width="100%" height="110" viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <!-- Seaweed left -->
+      <path class="sway" d="M60 110 Q45 75 68 48 Q52 28 70 10" stroke="#10b981" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path class="sway-slow" d="M92 110 Q108 80 86 52 Q100 32 88 18" stroke="#059669" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <!-- Coral pink -->
+      <path d="M210 110 L210 68 M210 85 L192 70 M210 78 L228 65 M228 65 L234 50 M192 70 L185 55" stroke="#ff6b6b" stroke-width="9" stroke-linecap="round"/>
+      <!-- Seaweed center-left -->
+      <path class="sway" d="M460 110 Q445 78 468 55 Q455 38 470 25" stroke="#34d399" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- Seaweed center-right -->
+      <path class="sway-slow" d="M980 110 Q995 75 972 48 Q988 30 976 16" stroke="#10b981" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <!-- Coral orange right -->
+      <path d="M1200 110 L1200 62 M1200 84 L1180 66 M1200 78 L1220 62 M1220 62 L1230 48" stroke="#fb923c" stroke-width="10" stroke-linecap="round"/>
+      <!-- Seaweed far right -->
+      <path class="sway" d="M1355 110 Q1340 72 1365 44 Q1348 25 1368 8" stroke="#059669" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <!-- Sand wave -->
+      <path d="M0 86 Q240 62 480 86 T960 82 T1440 88 L1440 110 L0 110 Z" fill="#f4d35e"/>
+      <path d="M0 95 Q300 76 620 96 T1240 90 T1440 98 L1440 110 L0 110 Z" fill="#ee964b" opacity="0.35"/>
+      <!-- Starfish -->
+      <g transform="translate(320, 88) scale(0.9)">
+        <polygon points="0,-16 4,-5 16,-4 6,3 10,15 0,8 -10,15 -6,3 -16,-4 -4,-5" fill="#ff6b6b"/>
+        <circle cx="-3" cy="-1" r="1.5" fill="#1e293b"/>
+        <circle cx="3" cy="-1" r="1.5" fill="#1e293b"/>
+      </g>
+      <g transform="translate(1090, 92) scale(0.78)">
+        <polygon points="0,-16 4,-5 16,-4 6,3 10,15 0,8 -10,15 -6,3 -16,-4 -4,-5" fill="#a855f7"/>
+        <circle cx="-3" cy="-1" r="1.5" fill="#1e293b"/>
+        <circle cx="3" cy="-1" r="1.5" fill="#1e293b"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 pt-4 pb-24">
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between gap-3 mb-4">
+      <button onclick="goHome()" class="btn-bubble bg-white/90 hover:bg-white text-sky-800 font-title font-bold px-4 py-2 rounded-2xl flex items-center gap-2 text-sm sm:text-base">
+        <span>🏠</span>
+        <span>Beranda</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="sound-toggle" onclick="toggleSound()" class="btn-bubble bg-amber-300 hover:bg-amber-200 text-slate-900 font-title font-bold px-3.5 py-2 rounded-2xl flex items-center gap-1.5 text-sm sm:text-base" title="Suara Efek">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden sm:inline" id="sound-label">Suara ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= HOME VIEW ================= -->
+    <main id="home-view" class="space-y-6">
+      <!-- Hero Banner with Cute Kawaii Boy & Girl Mascots -->
+      <section class="glass-card rounded-3xl p-5 sm:p-8 text-center relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <!-- Cute Kawaii Girl Mascot -->
+          <div class="mascot-bob shrink-0 flex flex-col items-center">
+            <svg width="128" height="132" viewBox="0 0 130 134" aria-label="Karakter Gadis Gemoy">
+              <!-- Hair back -->
+              <circle cx="35" cy="46" r="18" fill="#6d4c41"/>
+              <circle cx="95" cy="46" r="18" fill="#6d4c41"/>
+              <ellipse cx="65" cy="60" rx="38" ry="34" fill="#6d4c41"/>
+              <!-- Hair bows -->
+              <circle cx="32" cy="36" r="6" fill="#ff6b6b"/>
+              <circle cx="98" cy="36" r="6" fill="#ff6b6b"/>
+              <!-- Swimsuit body -->
+              <path d="M40 94 Q65 86 90 94 L96 124 Q65 130 34 124 Z" fill="#ff6b9d"/>
+              <path d="M44 102 Q65 96 86 102" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+              <!-- Arms -->
+              <ellipse cx="32" cy="104" rx="10" ry="6" transform="rotate(-32 32 104)" fill="#ffe0c2"/>
+              <ellipse cx="98" cy="104" rx="10" ry="6" transform="rotate(32 98 104)" fill="#ffe0c2"/>
+              <!-- Face -->
+              <ellipse cx="65" cy="66" rx="28" ry="25" fill="#ffe0c2"/>
+              <!-- Bangs -->
+              <path d="M36 58 Q48 36 65 44 Q82 36 94 58 Q80 48 65 53 Q50 48 36 58 Z" fill="#6d4c41"/>
+              <!-- Goggles on forehead -->
+              <rect x="40" y="34" width="22" height="14" rx="7" fill="#38bdf8" stroke="#facc15" stroke-width="3"/>
+              <rect x="68" y="34" width="22" height="14" rx="7" fill="#38bdf8" stroke="#facc15" stroke-width="3"/>
+              <line x1="62" y1="41" x2="68" y2="41" stroke="#facc15" stroke-width="3"/>
+              <ellipse cx="47" cy="39" rx="4" ry="2" fill="#fff" opacity="0.7"/>
+              <ellipse cx="75" cy="39" rx="4" ry="2" fill="#fff" opacity="0.7"/>
+              <!-- Cute Blush -->
+              <ellipse cx="48" cy="73" rx="6" ry="3.5" fill="#ff8fab" opacity="0.75"/>
+              <ellipse cx="82" cy="73" rx="6" ry="3.5" fill="#ff8fab" opacity="0.75"/>
+              <!-- Sparkly Eyes -->
+              <circle cx="53" cy="65" r="5" fill="#1e293b"/>
+              <circle cx="54.5" cy="63.5" r="1.8" fill="#fff"/>
+              <circle cx="77" cy="65" r="5" fill="#1e293b"/>
+              <circle cx="78.5" cy="63.5" r="1.8" fill="#fff"/>
+              <!-- Happy Smile -->
+              <path d="M58 75 Q65 82 72 75" stroke="#b45309" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="mt-1 px-3 py-0.5 bg-pink-100 text-pink-700 font-title font-semibold text-xs rounded-full">Lina 🎀</span>
+          </div>
+
+          <!-- Title Center -->
+          <div class="flex-1 space-y-3">
+            <span class="inline-flex items-center gap-1.5 bg-cyan-100 text-sky-800 font-title font-semibold text-xs sm:text-sm px-4 py-1 rounded-full">
+              <span>🐚</span> Edisi Petualangan Bawah Laut • 110 Soal Berbasis Teks
+            </span>
+            <h1 class="font-title font-bold text-3xl sm:text-5xl text-sky-900 leading-tight">
+              Ocean Quiz <span class="text-coralPink">Adventure!</span>
+            </h1>
+            <p class="text-slate-700 font-semibold text-sm sm:text-base max-w-xl mx-auto">
+              Halo teman-teman! Yuk belajar Bahasa Inggris bareng <strong>Lina</strong> &amp; <strong>Bima</strong> di dasar laut yang penuh ikan lucu! Pilih salah satu dari 11 tema (masing-masing 10 soal) atau tantang dirimu di semua soal!
+            </p>
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <button onclick="startAllMode()" class="btn-bubble bg-gradient-to-r from-amber-400 to-orange-500 text-white font-title font-bold px-6 py-3 rounded-2xl text-base sm:text-lg flex items-center gap-2">
+                <span>🏆</span>
+                <span>Main Semua (110 Soal)</span>
+              </button>
+              <a href="#kategori-grid" class="btn-bubble bg-gradient-to-r from-sky-500 to-cyan-500 text-white font-title font-bold px-6 py-3 rounded-2xl text-base sm:text-lg flex items-center gap-2">
+                <span>📚</span>
+                <span>Pilih 11 Tema</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cute Kawaii Boy Mascot -->
+          <div class="mascot-bob-delay shrink-0 flex flex-col items-center">
+            <svg width="128" height="132" viewBox="0 0 130 134" aria-label="Karakter Anak Laki-laki Gemoy">
+              <!-- Hair base -->
+              <ellipse cx="65" cy="54" rx="34" ry="30" fill="#1e293b"/>
+              <!-- Swim shirt body -->
+              <path d="M40 94 Q65 86 90 94 L95 124 Q65 130 35 124 Z" fill="#0ea5e9"/>
+              <path d="M42 108 L88 108" stroke="#fde047" stroke-width="5"/>
+              <!-- Arms -->
+              <ellipse cx="32" cy="103" rx="10" ry="6" transform="rotate(-35 32 103)" fill="#ffe0c2"/>
+              <ellipse cx="98" cy="103" rx="10" ry="6" transform="rotate(35 98 103)" fill="#ffe0c2"/>
+              <!-- Face -->
+              <ellipse cx="65" cy="66" rx="28" ry="25" fill="#ffe0c2"/>
+              <!-- Cute Spiky Hair -->
+              <path d="M35 55 Q42 30 58 40 Q68 25 80 40 Q94 34 95 55 Q80 46 65 50 Q48 46 35 55 Z" fill="#1e293b"/>
+              <!-- Diving Goggles -->
+              <rect x="40" y="34" width="22" height="14" rx="7" fill="#34d399" stroke="#ff6b6b" stroke-width="3"/>
+              <rect x="68" y="34" width="22" height="14" rx="7" fill="#34d399" stroke="#ff6b6b" stroke-width="3"/>
+              <line x1="62" y1="41" x2="68" y2="41" stroke="#ff6b6b" stroke-width="3"/>
+              <ellipse cx="47" cy="39" rx="4" ry="2" fill="#fff" opacity="0.7"/>
+              <ellipse cx="75" cy="39" rx="4" ry="2" fill="#fff" opacity="0.7"/>
+              <!-- Cute Blush -->
+              <ellipse cx="48" cy="73" rx="6" ry="3.5" fill="#ff8fab" opacity="0.7"/>
+              <ellipse cx="82" cy="73" rx="6" ry="3.5" fill="#ff8fab" opacity="0.7"/>
+              <!-- Eyes -->
+              <circle cx="53" cy="65" r="5" fill="#1e293b"/>
+              <circle cx="54.5" cy="63.5" r="1.8" fill="#fff"/>
+              <circle cx="77" cy="65" r="5" fill="#1e293b"/>
+              <circle cx="78.5" cy="63.5" r="1.8" fill="#fff"/>
+              <!-- Cheerful Smile -->
+              <path d="M57 74 Q65 83 73 74 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+            </svg>
+            <span class="mt-1 px-3 py-0.5 bg-sky-100 text-sky-800 font-title font-semibold text-xs rounded-full">Bima 🤿</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 Categories Grid -->
+      <section id="kategori-grid" class="space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-title font-bold text-2xl sm:text-3xl text-white drop-shadow">
+            🐠 Pilih Tema Kuis (10 Soal / Tema)
+          </h2>
+          <span class="bg-white/25 text-white font-title font-semibold text-xs sm:text-sm px-3 py-1 rounded-full backdrop-blur">
+            Skor Maks: 100
+          </span>
+        </div>
+        <div id="category-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- ================= QUIZ VIEW ================= -->
+    <section id="quiz-view" class="hidden space-y-4">
+      <!-- Quiz Status Header -->
+      <div class="glass-card rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span id="quiz-cat-icon" class="text-2xl sm:text-3xl">🌊</span>
+            <div>
+              <h2 id="quiz-cat-title" class="font-title font-bold text-lg sm:text-xl text-sky-900 leading-tight">Nama Tema</h2>
+              <p id="quiz-progress-text" class="text-xs sm:text-sm font-bold text-slate-500">Soal 1 / 10</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="bg-emerald-100 border-2 border-emerald-300 text-emerald-800 font-title font-bold px-3.5 py-1.5 rounded-2xl text-sm sm:text-base">
+              ✅ Benar: <span id="quiz-correct-count">0</span>
+            </div>
+            <div class="bg-amber-100 border-2 border-amber-300 text-amber-800 font-title font-bold px-3.5 py-1.5 rounded-2xl text-sm sm:text-base">
+              ⭐ Skor: <span id="quiz-score-now">0</span>
+            </div>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-3.5 bg-sky-100 rounded-full overflow-hidden border border-sky-200">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-500 rounded-full transition-all duration-300" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- Mascot Reaction Bar -->
+      <div class="glass-card rounded-3xl px-4 py-3 flex items-center gap-3 sm:gap-4">
+        <div id="quiz-mascot-wrap" class="shrink-0">
+          <!-- Cute Mini Duo Mascot -->
+          <svg width="74" height="58" viewBox="0 0 110 86">
+            <g id="mini-girl">
+              <circle cx="32" cy="42" r="24" fill="#6d4c41"/>
+              <ellipse cx="32" cy="48" rx="18" ry="17" fill="#ffe0c2"/>
+              <circle cx="25" cy="47" r="3" fill="#1e293b"/>
+              <circle cx="39" cy="47" r="3" fill="#1e293b"/>
+              <path d="M27 54 Q32 59 37 54" stroke="#b45309" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="14" cy="28" r="6" fill="#ff6b6b"/>
+              <rect x="17" y="25" width="30" height="9" rx="4.5" fill="#38bdf8" stroke="#facc15" stroke-width="2"/>
+            </g>
+            <g id="mini-boy">
+              <circle cx="78" cy="42" r="24" fill="#1e293b"/>
+              <ellipse cx="78" cy="48" rx="18" ry="17" fill="#ffe0c2"/>
+              <circle cx="71" cy="47" r="3" fill="#1e293b"/>
+              <circle cx="85" cy="47" r="3" fill="#1e293b"/>
+              <path d="M73 54 Q78 59 83 54" stroke="#991b1b" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="63" y="25" width="30" height="9" rx="4.5" fill="#34d399" stroke="#ff6b6b" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p id="mascot-speech" class="font-title font-semibold text-sm sm:text-base text-sky-900">
+            Baca teksnya dengan teliti ya! Lina dan Bima yakin kamu pasti bisa! 🌟
+          </p>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <!-- Text Type Badge -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="q-text-type" class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 font-title font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full">
+            📖 Descriptive Text
+          </span>
+          <span id="q-theme-badge" class="inline-flex items-center bg-pink-100 text-pink-700 font-title font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full">
+            Theme
+          </span>
+        </div>
+
+        <!-- Reading Passage Box -->
+        <div class="bg-gradient-to-br from-sky-50 to-cyan-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 shadow-inner">
+          <p id="q-passage" class="text-slate-800 text-sm sm:text-lg leading-relaxed font-semibold whitespace-pre-line"></p>
+        </div>
+
+        <!-- Question Text -->
+        <h3 id="q-question" class="font-title font-bold text-lg sm:text-2xl text-slate-900"></h3>
+
+        <!-- Options Grid -->
+        <div id="q-options" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+        <!-- Explanation Box (shown after answering) -->
+        <div id="q-explanation-box" class="hidden rounded-2xl p-4 border-2 space-y-1">
+          <p id="q-feedback-title" class="font-title font-bold text-base sm:text-lg"></p>
+          <p id="q-explanation-text" class="text-sm sm:text-base font-semibold text-slate-800"></p>
+        </div>
+
+        <!-- Action Row -->
+        <div class="flex justify-end pt-1">
+          <button id="next-btn" onclick="nextQuestion()" class="hidden btn-bubble bg-gradient-to-r from-sky-500 to-blue-600 text-white font-title font-bold px-6 py-3 rounded-2xl text-base sm:text-lg flex items-center gap-2">
+            <span id="next-btn-label">Soal Berikutnya</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULT VIEW ================= -->
+    <section id="result-view" class="hidden">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 text-center space-y-5 max-w-2xl mx-auto">
+        <div class="text-5xl sm:text-6xl" id="result-emoji">🎉</div>
+        <h2 class="font-title font-bold text-3xl sm:text-4xl text-sky-900" id="result-headline">Hebat Sekali!</h2>
+        <p class="text-slate-600 font-bold text-sm sm:text-base" id="result-category-name">Tema</p>
+
+        <!-- Big Score Circle -->
+        <div class="mx-auto w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-amber-300 via-yellow-300 to-orange-400 border-8 border-white shadow-xl flex flex-col items-center justify-center">
+          <span class="text-xs sm:text-sm font-title font-bold text-amber-900 uppercase tracking-wider">Nilai Akhir</span>
+          <span id="result-score" class="font-title font-bold text-5xl sm:text-6xl text-slate-900 leading-none">100</span>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+            <p class="text-xs font-bold text-slate-500">Total Soal</p>
+            <p id="result-total" class="font-title font-bold text-2xl text-sky-800">10</p>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+            <p class="text-xs font-bold text-emerald-700">Benar</p>
+            <p id="result-correct" class="font-title font-bold text-2xl text-emerald-700">10</p>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3">
+            <p class="text-xs font-bold text-rose-700">Salah</p>
+            <p id="result-wrong" class="font-title font-bold text-2xl text-rose-700">0</p>
+          </div>
+        </div>
+
+        <!-- Mascot Motivation Message -->
+        <div class="bg-cyan-50 border-2 border-cyan-200 rounded-2xl p-4 text-sky-900 font-semibold text-sm sm:text-base">
+          <span id="result-message">Lina dan Bima bangga banget sama kamu! Terus berlatih ya! 🌊</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="replayCurrent()" class="btn-bubble bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-title font-bold px-6 py-3 rounded-2xl text-base">
+            🔄 Main Lagi
+          </button>
+          <button onclick="goHome()" class="btn-bubble bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-title font-bold px-6 py-3 rounded-2xl text-base">
+            🐠 Pilih Tema Lain
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =====================================================
+    // 1. SOUND EFFECTS (Web Audio API)
+    // =====================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.42);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.28);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + i * 0.11);
+            g.gain.setValueAtTime(0.15, now + i * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.35);
+            o.start(now + i * 0.11);
+            o.stop(now + i * 0.11 + 0.35);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Suara ON' : 'Suara OFF';
+    }
+
+    // =====================================================
+    // 2. BUBBLES GENERATOR
+    // =====================================================
+    function spawnBubbles() {
+      const layer = document.getElementById('bubbles-layer');
+      for (let i = 0; i < 20; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        const size = 10 + Math.random() * 26;
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${Math.random() * 100}%`;
+        b.style.animationDuration = `${8 + Math.random() * 14}s`;
+        b.style.animationDelay = `${-Math.random() * 14}s`;
+        layer.appendChild(b);
+      }
+    }
+
+    // =====================================================
+    // 3. CONFETTI CELEBRATION
+    // =====================================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ffd166', '#ff6b6b', '#06d6a0', '#4cc9f0', '#ffffff', '#f72585'];
+      const particles = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.5,
+        r: 4 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2 + Math.random() * 4,
+        vy: 3 + Math.random() * 5,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+          ctx.restore();
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 5;
+        });
+        frames++;
+        if (frames < 150) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // =====================================================
+    // 4. COMPLETE QUIZ DATA: 11 THEMES × 10 = 110 QUESTIONS
+    // =====================================================
+    const quizCategories = [
+      {
+        id: 'present-active',
+        title: 'Simple Present Tense (Active)',
+        icon: '🐟',
+        color: 'from-cyan-400 to-sky-500',
+        desc: 'Kebiasaan & fakta umum dalam kalimat aktif.',
+        questions: [
+          {
+            type: 'Descriptive Text',
+            passage: 'Lina has a cute orange clownfish named Nemo. Every morning, she feeds Nemo before going to school. Nemo swims happily around the tiny coral castle inside the aquarium.',
+            q: 'Which sentence correctly follows the Simple Present Tense based on the text?',
+            opts: ['She feed Nemo every morning.', 'She feeds Nemo before going to school.', 'Nemo swim happily around the castle.', 'She feeding Nemo every morning.'],
+            ans: 1,
+            exp: 'Subjek orang ketiga tunggal (she) pada Simple Present Tense memerlukan akhiran -s/-es pada kata kerja, sehingga menjadi "feeds".'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'Blue whales are the largest animals on Earth. They live in the deep ocean and eat millions of tiny krill every day. Usually, they travel in small groups.',
+            q: 'Choose the correct verb form: "Blue whales ___ in the deep ocean."',
+            opts: ['lives', 'living', 'live', 'lived'],
+            ans: 2,
+            exp: 'Subjek jamak (Blue whales) menggunakan verb dasar (V1) tanpa -s, yaitu "live".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Every weekend, Bima and his father visit the marine park near their town. Bima always brings his notebook because he writes down fun facts about dolphins and turtles.',
+            q: 'Why does Bima bring his notebook every weekend?',
+            opts: ['Because he writes down fun facts about sea animals.', 'Because he wrote a story yesterday.', 'Because he is writing a letter right now.', 'Because he write down songs.'],
+            ans: 0,
+            exp: 'Untuk subjek "he", kata kerja "write" mendapat akhiran -s menjadi "writes".'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'My little sister loves starfish. She knows that most starfish have five arms. However, she does not touch them when we walk on the beach because she wants to protect them.',
+            q: 'Which negative sentence is grammatically correct for "she"?',
+            opts: ['She do not touch them.', 'She does not touches them.', 'She does not touch them.', 'She not touch them.'],
+            ans: 2,
+            exp: 'Kalimat negatif Simple Present untuk subjek "she" memakai "does not + V1 dasar", jadi "does not touch".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "Where do seahorses live?"\nBima: "They live in warm, shallow waters and hide among the sea grass."',
+            q: 'What auxiliary verb is used in Lina’s question?',
+            opts: ['does', 'do', 'is', 'did'],
+            ans: 1,
+            exp: 'Karena subjeknya jamak "seahorses", kalimat tanya menggunakan "do".'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'Mr. Dani is a friendly marine biologist. He studies coral reefs in Bunaken. Every month, he checks the water temperature and takes photos of colorful fish.',
+            q: 'What does Mr. Dani do every month?',
+            opts: ['He check the water temperature.', 'He checks the water temperature.', 'He checking the water temperature.', 'He checked the water temperature.'],
+            ans: 1,
+            exp: 'Subjek tunggal "He" membutuhkan verb + s, yaitu "checks".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Octopuses are very smart sea creatures. An octopus has eight arms and three hearts! It changes its skin color to hide from danger.',
+            q: 'Choose the correct completion: "An octopus ___ eight arms and three hearts."',
+            opts: ['have', 'having', 'has', 'had'],
+            ans: 2,
+            exp: 'Untuk subjek tunggal "An octopus", kata kerja "have" berubah menjadi "has".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Raka and Dita do not throw plastic bottles into the sea. They always put their trash in the bin. They believe that a clean ocean keeps all fish healthy.',
+            q: 'Which statement matches the text in Simple Present Tense?',
+            opts: ['They believes a clean ocean is bad.', 'Raka and Dita do not throw plastic into the sea.', 'They always puts trash in the bin.', 'Raka and Dita does not love fish.'],
+            ans: 1,
+            exp: 'Subjek jamak "Raka and Dita" memakai "do not + V1" (do not throw).'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'The sun shines brightly on the surface of the sea. Because of this sunlight, sea plants grow well and provide food for small fish.',
+            q: 'What happens because of the sunlight?',
+            opts: ['Sea plants grows well.', 'Sea plants grow well.', 'Sea plants growing well.', 'Sea plants grew well.'],
+            ans: 1,
+            exp: '"Sea plants" adalah subjek jamak sehingga kata kerja yang benar adalah "grow".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Teacher: "Does a jellyfish have a brain?"\nSari: "No, it does not! A jellyfish floats with the ocean currents."',
+            q: 'Which answer correctly uses Simple Present Tense?',
+            opts: ['No, it do not have a brain.', 'Yes, it have a big brain.', 'No, it does not have a brain.', 'No, it does not has a brain.'],
+            ans: 2,
+            exp: 'Setelah "does not", kata kerja kembali ke bentuk dasar "have", bukan "has".'
+          }
+        ]
+      },
+      {
+        id: 'present-passive',
+        title: 'Simple Present Tense (Passive)',
+        icon: '🦪',
+        color: 'from-teal-400 to-emerald-500',
+        desc: 'Kalimat pasif bentuk saat ini (am/is/are + V3).',
+        questions: [
+          {
+            type: 'Descriptive Text',
+            passage: 'At the Oceanarium, the dolphins are fed three times a day by the trainers. The big glass tank is cleaned every morning so visitors can see clearly.',
+            q: 'Which phrase is in Simple Present Passive?',
+            opts: ['the dolphins are fed', 'the trainers feed', 'visitors can see', 'they clean the tank'],
+            ans: 0,
+            exp: 'Pola Simple Present Passive: is/am/are + V3. "are fed" adalah bentuk pasif.'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Every Friday, plastic trash on the beach is collected by the students. The bottles are recycled into cute pencil cases and flower pots.',
+            q: 'Complete the passive sentence: "The bottles ___ recycled into cute crafts."',
+            opts: ['is', 'are', 'was', 'be'],
+            ans: 1,
+            exp: 'Subjek "The bottles" berbentuk jamak, jadi to be yang tepat adalah "are".'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'English is spoken by many tour guides at the beach resort. Friendly greetings are given to every tourist who arrives.',
+            q: 'What is the correct passive verb in "English ___ by many tour guides"?',
+            opts: ['is speak', 'is speaking', 'is spoken', 'are spoken'],
+            ans: 2,
+            exp: 'Subjek tunggal "English" menggunakan "is + V3 (spoken)".'
+          },
+          {
+            type: 'Procedure Note',
+            passage: 'In the aquarium, sea salt is mixed with fresh water. The water temperature is checked carefully to keep the clownfish comfortable.',
+            q: 'Change to passive: "The staff checks the water temperature."',
+            opts: ['The water temperature is checked by the staff.', 'The water temperature are checked by the staff.', 'The water temperature is check by the staff.', 'The water temperature was check by the staff.'],
+            ans: 0,
+            exp: 'Objek tunggal menjadi subjek: "The water temperature is checked by the staff."'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'Many colorful corals are protected by marine laws. Tourists are not allowed to step on the reef or break any coral pieces.',
+            q: 'Which sentence is correct in Simple Present Passive?',
+            opts: ['Tourists are not allow to step on the reef.', 'Tourists is not allowed to step on the reef.', 'Tourists are not allowed to step on the reef.', 'Tourists not allowed to step on the reef.'],
+            ans: 2,
+            exp: 'Subjek jamak "Tourists" memakai "are not + V3 (allowed)".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Every afternoon, fresh fish are caught by the fishermen near the island. Later, the fish are sold at the traditional market.',
+            q: 'What is the V3 (past participle) used in the passage for "sell"?',
+            opts: ['sell', 'selling', 'sold', 'sells'],
+            ans: 2,
+            exp: 'Bentuk ketiga (V3) dari "sell" adalah "sold".'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'Pearls are found inside some oysters in the deep sea. They are used to make beautiful necklaces and earrings.',
+            q: 'Choose the right passive sentence:',
+            opts: ['Pearls are find inside oysters.', 'Pearls is found inside oysters.', 'Pearls are found inside oysters.', 'Pearls found inside oysters.'],
+            ans: 2,
+            exp: '"Pearls" jamak + "are" + V3 "found".'
+          },
+          {
+            type: 'Announcement',
+            passage: 'Welcome to Aqua World! Free maps are provided at the entrance gate. Children under five are accompanied by their parents at all times.',
+            q: 'Where are the free maps provided?',
+            opts: ['At the entrance gate', 'Inside the fish tank', 'At the parking lot', 'On the boat'],
+            ans: 0,
+            exp: 'Berdasarkan teks pasif "Free maps are provided at the entrance gate".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'The little turtle eggs are guarded carefully by volunteers on the sandy beach. The nest is covered with a net to keep predators away.',
+            q: 'Which verb correctly completes: "The nest ___ covered with a net."',
+            opts: ['am', 'is', 'are', 'were'],
+            ans: 1,
+            exp: 'Subjek tunggal "The nest" menggunakan "is".'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'Seaweed is eaten in many countries because it is healthy. In Indonesia, delicious snacks and drinks are made from seaweed.',
+            q: 'Choose the accurate passive phrase:',
+            opts: ['snacks is made from seaweed', 'snacks are make from seaweed', 'snacks are made from seaweed', 'snacks are making from seaweed'],
+            ans: 2,
+            exp: '"snacks" jamak membutuhkan "are + V3 (made)".'
+          }
+        ]
+      },
+      {
+        id: 'cont-active',
+        title: 'Present Continuous Tense (Active)',
+        icon: '🐬',
+        color: 'from-blue-400 to-indigo-500',
+        desc: 'Kegiatan yang sedang berlangsung sekarang (is/am/are + V-ing).',
+        questions: [
+          {
+            type: 'Short Story',
+            passage: 'Look at the aquarium right now! Lina is watching a baby dolphin, and Bima is taking a cute photo with his tablet.',
+            q: 'What is Bima doing right now?',
+            opts: ['He takes a photo.', 'He is taking a photo.', 'He took a photo.', 'He is take a photo.'],
+            ans: 1,
+            exp: 'Present Continuous memakai "is/am/are + V-ing" untuk kejadian sekarang: "is taking".'
+          },
+          {
+            type: 'Descriptive Scene',
+            passage: 'The school children are visiting the beach today. Some boys are building a big sandcastle while the girls are collecting shiny seashells.',
+            q: 'Complete the sentence: "The girls ___ collecting shiny seashells."',
+            opts: ['is', 'am', 'are', 'do'],
+            ans: 2,
+            exp: 'Subjek jamak "The girls" berpasangan dengan "are".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "Where is your little brother, Bima?"\nBima: "He is swimming in the kids’ pool with his yellow floatie."',
+            q: 'Which sentence uses Present Continuous correctly?',
+            opts: ['He swimming in the pool.', 'He is swim in the pool.', 'He is swimming in the pool.', 'He are swimming in the pool.'],
+            ans: 2,
+            exp: 'Subjek "He" + "is" + V-ing "swimming".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'At the moment, I am wearing my blue diving goggles. My friends and I are looking at a bright starfish near the rocks.',
+            q: 'Choose the right to be: "I ___ wearing my blue diving goggles."',
+            opts: ['is', 'are', 'am', 'be'],
+            ans: 2,
+            exp: 'Subjek "I" selalu berpasangan dengan "am" dalam Present Continuous.'
+          },
+          {
+            type: 'Descriptive Scene',
+            passage: 'Shh! Be quiet! The baby sea turtle is walking slowly toward the ocean waves. Its tiny flippers are moving very fast.',
+            q: 'Which verb shows an action happening right now?',
+            opts: ['is walking', 'walked', 'walks', 'will walk'],
+            ans: 0,
+            exp: '"is walking" menunjukkan aktivitas yang sedang terjadi saat ini.'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Look at those colorful jellyfish! They are floating gracefully through the clear blue water, and their tentacles are glowing under the light.',
+            q: 'Fill in the blank: "Their tentacles ___ glowing under the light."',
+            opts: ['is', 'are', 'am', 'was'],
+            ans: 1,
+            exp: '"Their tentacles" adalah bentuk jamak, sehingga menggunakan "are".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Mom: "Are you feeding the fish now, Sari?"\nSari: "No, Mom. I am not feeding them now. I am washing the glass bowl."',
+            q: 'What is the negative form used by Sari?',
+            opts: ['I am not feeding', 'I not feeding', 'I do not feeding', 'I is not feeding'],
+            ans: 0,
+            exp: 'Kalimat negatif Present Continuous untuk "I" adalah "I am not + V-ing".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'The ocean guide is pointing at the coral reef. The students are listening carefully because he is explaining how corals grow.',
+            q: 'What are the students doing?',
+            opts: ['They listen carefully.', 'They are listening carefully.', 'They listened carefully.', 'They is listening carefully.'],
+            ans: 1,
+            exp: 'Subjek "They" membutuhkan "are + V-ing" (are listening).'
+          },
+          {
+            type: 'Descriptive Scene',
+            passage: 'Right now, a big whale is jumping out of the water! Everyone on the boat is clapping and cheering happily.',
+            q: 'Which phrase is grammatically accurate?',
+            opts: ['Everyone are clapping.', 'Everyone is clapping.', 'Everyone clapping.', 'Everyone is clap.'],
+            ans: 1,
+            exp: '"Everyone" dianggap subjek tunggal, sehingga menggunakan "is clapping".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Lina is drawing a cute mermaid in her sketchbook, and her cat is sleeping peacefully beside her desk.',
+            q: 'Which sentence matches the text?',
+            opts: ['Her cat is sleeping beside her desk.', 'Her cat are sleeping beside her desk.', 'Her cat sleeps right now.', 'Lina are drawing a mermaid.'],
+            ans: 0,
+            exp: '"Her cat" adalah tunggal, maka kata kerjanya "is sleeping".'
+          }
+        ]
+      },
+      {
+        id: 'cont-passive',
+        title: 'Present Continuous Tense (Passive)',
+        icon: '🪼',
+        color: 'from-violet-400 to-purple-500',
+        desc: 'Pasif yang sedang dilakukan (is/am/are + being + V3).',
+        questions: [
+          {
+            type: 'Descriptive Scene',
+            passage: 'Right now, the big aquarium glass is being cleaned by two divers. The children are waiting patiently outside the room.',
+            q: 'Which structure shows Present Continuous Passive?',
+            opts: ['is cleaned', 'is being cleaned', 'was cleaned', 'is cleaning'],
+            ans: 1,
+            exp: 'Pola Present Continuous Passive adalah: is/am/are + being + V3.'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Look at the beach! New coral babies are being planted by the volunteers today to help the ocean reef grow back.',
+            q: 'Complete the sentence: "New coral babies ___ being planted right now."',
+            opts: ['is', 'are', 'am', 'was'],
+            ans: 1,
+            exp: '"New coral babies" jamak sehingga menggunakan "are being planted".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Bima: "Why is the dolphin pool closed right now?"\nGuide: "Because the water is being checked by our team."',
+            q: 'What is happening to the water right now?',
+            opts: ['It is being checked.', 'It are being checked.', 'It is being check.', 'It was being checked.'],
+            ans: 0,
+            exp: 'Subjek tunggal "It" memakai "is being + V3 (checked)".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'At this moment, colorful fish posters are being painted by Lina and her friends for the school Ocean Day exhibition.',
+            q: 'Choose the correct V3: "The posters are being ___ by Lina."',
+            opts: ['paint', 'painting', 'painted', 'paints'],
+            ans: 2,
+            exp: 'Setelah "being", selalu gunakan Verb 3 (past participle): "painted".'
+          },
+          {
+            type: 'News Snippet',
+            passage: 'A lost baby seal is being helped by the rescue team near the harbor. Warm blankets are being prepared for it.',
+            q: 'Which sentence is grammatically correct?',
+            opts: ['Warm blankets is being prepared.', 'Warm blankets are being prepared.', 'Warm blankets are being prepare.', 'Warm blankets being prepared.'],
+            ans: 1,
+            exp: '"Warm blankets" jamak -> "are being prepared".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'The seafood lunch is being cooked by Mom in the kitchen right now. It smells delicious!',
+            q: 'Change to passive: "Mom is cooking the seafood lunch."',
+            opts: ['The seafood lunch is cooked by Mom.', 'The seafood lunch is being cooked by Mom.', 'The seafood lunch are being cooked by Mom.', 'The seafood lunch is being cook by Mom.'],
+            ans: 1,
+            exp: 'Present Continuous Active "is cooking" berubah menjadi pasif "is being cooked".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Teacher: "Where are the cute ocean stickers?"\nSari: "They are being distributed by Bima to the class right now."',
+            q: 'Fill in the blank: "The stickers are ___ distributed by Bima."',
+            opts: ['be', 'been', 'being', 'is'],
+            ans: 2,
+            exp: 'Ciri khas Present Continuous Passive adalah kata "being" sebelum V3.'
+          },
+          {
+            type: 'Descriptive Scene',
+            passage: 'Right now, a documentary video about sharks is being filmed by an underwater cameraman near the coral cave.',
+            q: 'What is being filmed?',
+            opts: ['A documentary video about sharks', 'A cartoon movie', 'A cooking show', 'A music concert'],
+            ans: 0,
+            exp: 'Sesuai kalimat "a documentary video about sharks is being filmed".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Look at the harbor! The wooden boats are being repainted with bright blue and yellow colors today.',
+            q: 'Choose the right passive phrase:',
+            opts: ['The boats are being repaint.', 'The boats is being repainted.', 'The boats are being repainted.', 'The boats were being repaint.'],
+            ans: 2,
+            exp: '"The boats" jamak -> "are being repainted".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Don’t worry! The cute clownfish toy is being fixed by Dad right now so you can play with it again.',
+            q: 'Identify the passive verb phrase in the passage:',
+            opts: ['is being fixed', 'can play', 'Don’t worry', 'you can'],
+            ans: 0,
+            exp: '"is being fixed" adalah pola is + being + V3.'
+          }
+        ]
+      },
+      {
+        id: 'past-active',
+        title: 'Simple Past Tense (Active)',
+        icon: '🐙',
+        color: 'from-orange-400 to-amber-500',
+        desc: 'Kejadian yang sudah selesai di masa lalu (V2 / did).',
+        questions: [
+          {
+            type: 'Recount Text',
+            passage: 'Last Sunday, my family visited Pangandaran Beach. We swam in the clear water and ate fresh grilled fish for lunch.',
+            q: 'Which verb is the past tense (V2) of "eat"?',
+            opts: ['eated', 'ate', 'eaten', 'eating'],
+            ans: 1,
+            exp: '"eat" adalah irregular verb, bentuk lampaunya (V2) adalah "ate".'
+          },
+          {
+            type: 'Recount Text',
+            passage: 'Yesterday morning, Lina found a shiny pink shell near the shore. She showed it to Bima and they smiled happily.',
+            q: 'What did Lina find yesterday morning?',
+            opts: ['A shiny pink shell', 'A golden coin', 'A wooden boat', 'A plastic bottle'],
+            ans: 0,
+            exp: 'Pada teks tertulis: "Lina found a shiny pink shell".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Two days ago, Bima saw a huge green turtle at the marine park. He did not scare it; he just watched it quietly.',
+            q: 'Which negative sentence is correct in Simple Past Tense?',
+            opts: ['He did not scared it.', 'He do not scare it.', 'He did not scare it.', 'He not scared it.'],
+            ans: 2,
+            exp: 'Setelah "did not", kata kerja kembali ke bentuk dasar (V1): "did not scare".'
+          },
+          {
+            type: 'Recount Text',
+            passage: 'Last holiday, we went to Bali by plane. During the trip, my brother took many pictures of colorful coral reefs.',
+            q: 'Choose the right verb: "My brother ___ many pictures last holiday."',
+            opts: ['take', 'takes', 'took', 'taking'],
+            ans: 2,
+            exp: 'Bentuk lampau (V2) dari "take" adalah "took".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "Did you enjoy the ocean show yesterday?"\nBima: "Yes, I did! The dolphins jumped so high!"',
+            q: 'What auxiliary verb is used to ask about yesterday?',
+            opts: ['Do', 'Does', 'Did', 'Are'],
+            ans: 2,
+            exp: 'Untuk bertanya tentang masa lalu (Simple Past), gunakan "Did".'
+          },
+          {
+            type: 'Recount Text',
+            passage: 'Last night, I read a lovely storybook about a brave little seahorse. Then I slept soundly until morning.',
+            q: 'Which word is the past tense of "sleep"?',
+            opts: ['sleeped', 'slept', 'sleeping', 'sleeps'],
+            ans: 1,
+            exp: 'Bentuk V2 dari "sleep" adalah "slept".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'On Saturday, the students cleaned the beach together. They put all the plastic trash into big recycling bags.',
+            q: 'Which regular verb uses "-ed" in the text?',
+            opts: ['cleaned', 'put', 'swam', 'ate'],
+            ans: 0,
+            exp: '"cleaned" adalah regular verb yang ditambah akhiran -ed.'
+          },
+          {
+            type: 'Recount Text',
+            passage: 'When we were at the aquarium last month, we bought cute jellyfish keychains at the souvenir shop.',
+            q: 'Choose the correct sentence:',
+            opts: ['We buyed cute keychains.', 'We bought cute keychains.', 'We buy cute keychains last month.', 'We buying cute keychains.'],
+            ans: 1,
+            exp: 'Bentuk V2 dari "buy" adalah "bought".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'A little crab ran quickly across the sand yesterday afternoon. My little sister laughed when it hid inside a tiny hole.',
+            q: 'What is the past form of "run" used in the passage?',
+            opts: ['runned', 'ran', 'running', 'runs'],
+            ans: 1,
+            exp: 'Bentuk V2 dari "run" adalah "ran".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Teacher: "Who wrote this awesome story about whales?"\nSari: "Bima wrote it last night, Miss!"',
+            q: 'Select the correct past tense verb for "write":',
+            opts: ['writed', 'written', 'wrote', 'writes'],
+            ans: 2,
+            exp: 'V2 dari "write" adalah "wrote".'
+          }
+        ]
+      },
+      {
+        id: 'past-passive',
+        title: 'Simple Past Tense (Passive)',
+        icon: '🦀',
+        color: 'from-rose-400 to-pink-500',
+        desc: 'Kalimat pasif masa lampau (was/were + V3).',
+        questions: [
+          {
+            type: 'Recount Text',
+            passage: 'Last week, the tiny wounded turtle was rescued by fishermen. Yesterday, it was released back into the blue ocean.',
+            q: 'Which structure is Simple Past Passive?',
+            opts: ['was rescued', 'rescued', 'is rescued', 'will rescue'],
+            ans: 0,
+            exp: 'Simple Past Passive memakai pola: was/were + V3 ("was rescued").'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Two days ago, many colorful kites were flown on the beach by the children. Everyone felt so joyful!',
+            q: 'Fill in the blank: "Many colorful kites ___ flown on the beach."',
+            opts: ['was', 'were', 'is', 'are'],
+            ans: 1,
+            exp: 'Subjek jamak "Many colorful kites" menggunakan "were".'
+          },
+          {
+            type: 'News Report',
+            passage: 'A rare blue lobster was found by a diver last month. It was moved safely to the city marine center.',
+            q: 'Who found the rare blue lobster?',
+            opts: ['A diver', 'A pilot', 'A chef', 'A farmer'],
+            ans: 0,
+            exp: 'Kalimat pasif menyebutkan pelaku dengan "by a diver".'
+          },
+          {
+            type: 'Recount Text',
+            passage: 'Yesterday, this cute aquarium painting was created by Lina for her best friend’s birthday gift.',
+            q: 'Choose the correct passive verb:',
+            opts: ['was create', 'was created', 'were created', 'is created'],
+            ans: 1,
+            exp: 'Subjek tunggal "painting" di masa lalu ("Yesterday") memakai "was created".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'All the plastic bottles on the shore were collected by our class last Friday. Then they were sent to the recycling factory.',
+            q: 'Which sentence is grammatically accurate?',
+            opts: ['The bottles was sent to the factory.', 'The bottles were sent to the factory.', 'The bottles were send to the factory.', 'The bottles are send to the factory.'],
+            ans: 1,
+            exp: '"The bottles" jamak + "were" + V3 "sent".'
+          },
+          {
+            type: 'Recount Text',
+            passage: 'Last Sunday, my sister and I were invited to Bima’s beach picnic. Tasty sandwiches were served by Bima’s mom.',
+            q: 'Why does the sentence use "were invited"?',
+            opts: ['Because "my sister and I" is plural.', 'Because it happens every day.', 'Because it is future tense.', 'Because "I" is singular.'],
+            ans: 0,
+            exp: '"my sister and I" adalah subjek jamak sehingga memakai "were".'
+          },
+          {
+            type: 'History Fact',
+            passage: 'This old lighthouse was built in 1920 to help sailors stay safe during stormy nights at sea.',
+            q: 'What is the V3 of "build" in the passage?',
+            opts: ['builded', 'building', 'built', 'builds'],
+            ans: 2,
+            exp: 'V3 dari "build" adalah "built".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'During the beach party last night, cheerful songs were sung by the students around the campfire.',
+            q: 'Choose the right passive sentence:',
+            opts: ['Cheerful songs was sung.', 'Cheerful songs were sing.', 'Cheerful songs were sung.', 'Cheerful songs is sung.'],
+            ans: 2,
+            exp: '"Cheerful songs" jamak + "were" + V3 "sung".'
+          },
+          {
+            type: 'Recount Text',
+            passage: 'The lost sunglasses were found under the yellow beach umbrella by Dad yesterday afternoon.',
+            q: 'Where were the sunglasses found?',
+            opts: ['Under the yellow beach umbrella', 'Inside the car', 'On the boat', 'At home'],
+            ans: 0,
+            exp: 'Tertulis jelas: "under the yellow beach umbrella".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'After the rain stopped yesterday, a beautiful rainbow was seen above the ocean by all the kids.',
+            q: 'Identify the passive verb phrase:',
+            opts: ['stopped yesterday', 'was seen', 'above the ocean', 'all the kids'],
+            ans: 1,
+            exp: '"was seen" adalah bentuk Simple Past Passive (was + V3).'
+          }
+        ]
+      },
+      {
+        id: 'opinion',
+        title: 'Kalimat Opini (Expressing Opinion)',
+        icon: '💭',
+        color: 'from-fuchsia-400 to-pink-500',
+        desc: 'Menyatakan pendapat dengan sopan (I think, In my opinion).',
+        questions: [
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "What do you think about the new dolphin aquarium?"\nBima: "I think it is amazing because the dolphins have so much space to swim!"',
+            q: 'Which phrase expresses Bima’s opinion?',
+            opts: ['What do you think', 'I think it is amazing', 'have so much space', 'the new dolphin'],
+            ans: 1,
+            exp: '"I think..." adalah ungkapan umum untuk menyampaikan pendapat (opinion).'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Sari: "In my opinion, clownfish are the cutest fish in the ocean."\nRaka: "I agree with you! Their orange and white stripes look adorable."',
+            q: 'What does Raka’s response show?',
+            opts: ['Disagreement', 'Agreement', 'Anger', 'Confusion'],
+            ans: 1,
+            exp: '"I agree with you!" berarti Raka setuju dengan pendapat Sari.'
+          },
+          {
+            type: 'Short Essay',
+            passage: 'From my point of view, keeping the beach clean is everyone’s job. If we stop littering, sea turtles will live safely.',
+            q: 'Which expression introduces the writer’s opinion?',
+            opts: ['From my point of view', 'If we stop', 'will live safely', 'the beach clean'],
+            ans: 0,
+            exp: '"From my point of view" artinya "Menurut sudut pandang saya".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Teacher: "Do you think reading books about the ocean is fun?"\nBima: "Personally, I believe it is very exciting and helpful!"',
+            q: 'What does Bima believe about reading ocean books?',
+            opts: ['It is boring.', 'It is exciting and helpful.', 'It is too difficult.', 'It is scary.'],
+            ans: 1,
+            exp: 'Bima berpendapat "it is very exciting and helpful".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "What is your opinion on using reusable water bottles?"\nDita: "I feel that it is a great way to reduce plastic waste in the sea."',
+            q: 'Which expression asks for someone’s opinion?',
+            opts: ['I feel that', 'What is your opinion on', 'a great way', 'reduce plastic waste'],
+            ans: 1,
+            exp: '"What is your opinion on...?" digunakan untuk menanyakan pendapat.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Bima: "I think sharks are very scary."\nLina: "I respect your opinion, but in my view, sharks are just misunderstood sea animals."',
+            q: 'How does Lina politely give a different opinion?',
+            opts: ['You are completely wrong!', 'I respect your opinion, but in my view...', 'No, shut up!', 'Sharks are boring.'],
+            ans: 1,
+            exp: '"I respect your opinion, but in my view..." adalah cara sopan menyampaikan perbedaan pendapat.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Raka: "I think we should make an ocean poster for our class."\nSari: "That’s a wonderful idea! I totally agree."',
+            q: 'Sari’s reply shows that she...',
+            opts: ['dislikes the idea', 'strongly agrees', 'is sleepy', 'wants to go home'],
+            ans: 1,
+            exp: '"I totally agree" artinya sangat setuju.'
+          },
+          {
+            type: 'Short Story',
+            passage: 'As far as I am concerned, swimming with friends at the water park is the best weekend activity ever!',
+            q: 'What is the meaning of "As far as I am concerned"?',
+            opts: ['Sejauh yang saya tahu / menurut saya', 'Jangan lupa', 'Terima kasih banyak', 'Selamat ulang tahun'],
+            ans: 0,
+            exp: 'Ungkapan ini digunakan untuk menyampaikan opini pribadi secara halus.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "How do you feel about the color of this seahorse drawing?"\nBima: "It seems to me that light blue looks brighter than dark gray."',
+            q: 'Which phrase expresses Bima’s opinion?',
+            opts: ['How do you feel', 'It seems to me that', 'this seahorse', 'dark gray'],
+            ans: 1,
+            exp: '"It seems to me that..." berarti "Menurut saya tampaknya...".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Mom: "Should we visit the beach or the mountain this Sunday?"\nLina: "I reckon visiting the beach is more fun because we can play in the sand."',
+            q: 'What is Lina’s choice based on her opinion?',
+            opts: ['Visiting the mountain', 'Staying at home', 'Visiting the beach', 'Going to the mall'],
+            ans: 2,
+            exp: 'Lina berpendapat "visiting the beach is more fun".'
+          }
+        ]
+      },
+      {
+        id: 'thanking',
+        title: 'Kalimat Berterima Kasih (Thanking)',
+        icon: '🙏',
+        color: 'from-emerald-400 to-green-500',
+        desc: 'Ungkapan terima kasih dan cara meresponsnya.',
+        questions: [
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "Thank you so much for lending me your diving goggles, Bima!"\nBima: "You are welcome, Lina! Enjoy swimming."',
+            q: 'What is Bima’s response to Lina’s thanks?',
+            opts: ['I am sorry', 'You are welcome', 'Goodbye', 'Never mind me'],
+            ans: 1,
+            exp: 'Respons sopan untuk ucapan terima kasih adalah "You are welcome".'
+          },
+          {
+            type: 'Short Note',
+            passage: 'Dear Sari,\nThanks a million for the cute starfish keychain you gave me yesterday! I love it so much.\nLove, Lina',
+            q: 'Why does Lina write this note?',
+            opts: ['To apologize', 'To express gratitude / thank Sari', 'To invite Sari', 'To scold Sari'],
+            ans: 1,
+            exp: '"Thanks a million" adalah ungkapan terima kasih yang hangat.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Bima: "I really appreciate your help with my ocean poster, Dad."\nDad: "My pleasure, son. I am happy to help you."',
+            q: 'What does "My pleasure" mean here?',
+            opts: ['Dengan senang hati / sama-sama', 'Sampai jumpa lagi', 'Maafkan saya', 'Saya lelah'],
+            ans: 0,
+            exp: '"My pleasure" adalah cara ramah menjawab ucapan terima kasih.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Raka: "Thanks a lot for sharing your snacks with me during the beach trip!"\nDita: "Don’t mention it! Friends share with each other."',
+            q: 'Which expression is a response to thanking?',
+            opts: ['Thanks a lot', 'Don’t mention it', 'sharing your snacks', 'beach trip'],
+            ans: 1,
+            exp: '"Don’t mention it" artinya "Tidak masalah / sama-sama".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'When Lina dropped her seashells, a kind boy helped her pick them up. Lina smiled and said, "Thank you very much! That is very kind of you."',
+            q: 'How did Lina express her gratitude?',
+            opts: ['By running away', 'By saying "Thank you very much!"', 'By crying', 'By shouting angrily'],
+            ans: 1,
+            exp: 'Lina mengucapkan "Thank you very much! That is very kind of you."'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Guide: "Here is your free aquarium map."\nStudent: "Thank you, Sir."\nGuide: "No problem! Have a great time."',
+            q: 'Choose another polite response similar to "No problem!":',
+            opts: ['Not at all!', 'Go away!', 'Excuse me!', 'Be quiet!'],
+            ans: 0,
+            exp: '"Not at all!" bisa digunakan untuk merespons ucapan terima kasih.'
+          },
+          {
+            type: 'Short Card',
+            passage: 'Dear Teacher,\nWe are truly grateful for taking us to the marine museum today. We learned so many wonderful things!\nSincerely, Class 5A',
+            q: 'Which phrase expresses deep gratitude?',
+            opts: ['We are truly grateful', 'marine museum', 'Class 5A', 'today'],
+            ans: 0,
+            exp: '"We are truly grateful" adalah ungkapan terima kasih yang formal dan tulus.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "Bima, thank you for teaching me how to draw a cute octopus."\nBima: "Anytime, Lina! You are a fast learner."',
+            q: 'What does "Anytime" mean in this dialog?',
+            opts: ['Sama-sama / kapan saja boleh', 'Jangan sekarang', 'Terlambat', 'Besok pagi'],
+            ans: 0,
+            exp: '"Anytime" adalah balasan santai untuk ucapan terima kasih.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Mom: "Thank you for cleaning your room before we go to the beach, dear."\nBima: "You’re welcome, Mom! I am ready to go now."',
+            q: 'Why did Mom thank Bima?',
+            opts: ['Because he cleaned his room', 'Because he broke a toy', 'Because he woke up late', 'Because he lost his hat'],
+            ans: 0,
+            exp: 'Ibu berterima kasih karena Bima sudah membersihkan kamarnya.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Sari: "I can’t thank you enough for finding my lost bracelet on the sand!"\nRaka: "I’m glad I could help you, Sari!"',
+            q: 'What does "I can’t thank you enough" express?',
+            opts: ['Huge gratitude', 'Small anger', 'Big surprise', 'Tiredness'],
+            ans: 0,
+            exp: 'Ungkapan ini menyatakan rasa terima kasih yang sangat besar.'
+          }
+        ]
+      },
+      {
+        id: 'imperative',
+        title: 'Kalimat Perintah (Imperative)',
+        icon: '📢',
+        color: 'from-amber-400 to-red-400',
+        desc: 'Perintah, instruksi, larangan, dan ajakan sopan.',
+        questions: [
+          {
+            type: 'Beach Sign',
+            passage: 'WELCOME TO SUNNY BEACH!\nPlease keep the beach clean. Put your plastic trash into the yellow recycling bin.',
+            q: 'Which sentence is a polite imperative?',
+            opts: ['Welcome to Sunny Beach!', 'Please keep the beach clean.', 'The bin is yellow.', 'We love the beach.'],
+            ans: 1,
+            exp: 'Kalimat perintah sopan sering diawali dengan kata "Please + V1".'
+          },
+          {
+            type: 'Aquarium Rule',
+            passage: 'Notice for Visitors:\nDo not tap the aquarium glass! It can scare the shy fish inside.',
+            q: 'What kind of imperative is "Do not tap the aquarium glass!"?',
+            opts: ['Negative imperative (larangan)', 'Question', 'Congratulation', 'Past story'],
+            ans: 0,
+            exp: '"Do not + V1" adalah kalimat larangan (negative imperative).'
+          },
+          {
+            type: 'Procedure Text',
+            passage: 'How to Make a Paper Fish:\n1. Fold a square paper in half.\n2. Cut the fins carefully.\n3. Draw a cute smiling eye on the fish.',
+            q: 'What word starts every imperative sentence in the instructions?',
+            opts: ['Noun', 'Base Verb (V1)', 'Adjective', 'Pronoun'],
+            ans: 1,
+            exp: 'Kalimat perintah diawali kata kerja dasar (Fold, Cut, Draw).'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Mom: "Bima, wear your sunscreen before swimming so your skin doesn’t burn."\nBima: "Okay, Mom! I will do it right now."',
+            q: 'Which sentence is the imperative?',
+            opts: ['Okay, Mom!', 'Wear your sunscreen before swimming.', 'I will do it right now.', 'The sun is hot.'],
+            ans: 1,
+            exp: '"Wear your sunscreen..." adalah kalimat perintah/nasihat langsung.'
+          },
+          {
+            type: 'Pool Safety Poster',
+            passage: 'Safety First!\nWalk slowly near the swimming pool. Never run on the wet floor.',
+            q: 'Choose the correct negative imperative from the poster:',
+            opts: ['Walk slowly.', 'Safety First!', 'Never run on the wet floor.', 'The floor is wet.'],
+            ans: 2,
+            exp: '"Never + V1" digunakan untuk memberikan larangan tegas.'
+          },
+          {
+            type: 'Short Story',
+            passage: 'The teacher smiled and said, "Open your English book to page 12 and read the story about the friendly whale."',
+            q: 'What are the students instructed to do?',
+            opts: ['Close their books', 'Open their book to page 12 and read', 'Go to sleep', 'Draw a car'],
+            ans: 1,
+            exp: 'Instruksi dimulai dari "Open your English book to page 12 and read...".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "Let’s build a huge sandcastle together, Bima!"\nBima: "Great idea! Hand me the blue bucket, please."',
+            q: 'Which expression is an invitation imperative?',
+            opts: ['Let’s build a huge sandcastle together!', 'Great idea!', 'The bucket is blue.', 'Bima is happy.'],
+            ans: 0,
+            exp: '"Let’s + V1" digunakan untuk mengajak melakukan sesuatu bersama.'
+          },
+          {
+            type: 'Classroom Notice',
+            passage: 'Be quiet, please! Our friends are presenting their project about coral reefs.',
+            q: 'What is the function of "Be quiet, please!"?',
+            opts: ['To ask someone to stay calm and silent', 'To congratulate someone', 'To say thank you', 'To ask a question'],
+            ans: 0,
+            exp: 'Kalimat perintah dengan "Be + adjective" meminta seseorang menjaga sikap.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Guide: "Follow me, children! Don’t leave the group while we walk through the underwater tunnel."',
+            q: 'Complete the negative command: "___ leave the group!"',
+            opts: ['Does not', 'Did not', 'Don’t', 'Not'],
+            ans: 2,
+            exp: 'Larangan langsung selalu menggunakan "Don’t + V1".'
+          },
+          {
+            type: 'Procedure Note',
+            passage: 'Before diving, check your goggles and take a deep breath. Enjoy the wonderful underwater world!',
+            q: 'Which sentence is an imperative?',
+            opts: ['Before diving', 'Check your goggles and take a deep breath.', 'The world is wonderful.', 'She checks her goggles.'],
+            ans: 1,
+            exp: 'Dimulai dengan kata kerja dasar "Check" dan "take".'
+          }
+        ]
+      },
+      {
+        id: 'congrats',
+        title: 'Kalimat Congratulations',
+        icon: '🎉',
+        color: 'from-yellow-400 to-orange-500',
+        desc: 'Memberi ucapan selamat atas prestasi & kebahagiaan.',
+        questions: [
+          {
+            type: 'Greeting Card',
+            passage: 'Dear Lina,\nCongratulations on winning the first prize in the Ocean Drawing Contest! Your jellyfish painting is truly gorgeous.\nYour friend, Bima',
+            q: 'Why does Bima congratulate Lina?',
+            opts: ['Because she won the Ocean Drawing Contest', 'Because it is raining', 'Because she lost her brush', 'Because she went shopping'],
+            ans: 0,
+            exp: 'Tertulis pada kartu: "Congratulations on winning the first prize in the Ocean Drawing Contest!"'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Bima: "Guess what, Lina! I got 100 on my English quiz!"\nLina: "Wow, congratulations, Bima! I am so proud of you!"',
+            q: 'Which sentence is an expression of congratulating?',
+            opts: ['Guess what!', 'Wow, congratulations, Bima!', 'I got 100.', 'Thank you.'],
+            ans: 1,
+            exp: '"Congratulations!" digunakan untuk memberi selamat atas keberhasilan.'
+          },
+          {
+            type: 'Short Card',
+            passage: 'Happy Birthday, Raka! Wishing you lots of joy, good health, and fun ocean adventures this year!',
+            q: 'What is the purpose of this greeting card?',
+            opts: ['To congratulate someone on their birthday', 'To say sorry', 'To give a command', 'To complain'],
+            ans: 0,
+            exp: '"Happy Birthday" adalah ucapan selamat ulang tahun.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Teacher: "Well done, Sari! You read the story about turtles so clearly!"\nSari: "Thank you very much, Miss!"',
+            q: 'Which phrase praises Sari’s good job?',
+            opts: ['Well done, Sari!', 'Thank you very much', 'about turtles', 'Good night'],
+            ans: 0,
+            exp: '"Well done!" adalah ungkapan pujian dan selamat atas kerja bagus.'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Dita: "I finally passed my swimming test today!"\nLina: "That’s fantastic! Hats off to you, Dita!"',
+            q: 'What does Lina’s reply mean?',
+            opts: ['She congratulates and admires Dita.', 'She is angry at Dita.', 'She wants Dita’s hat.', 'She is confused.'],
+            ans: 0,
+            exp: '"Hats off to you!" adalah idiom untuk memberi selamat dan kekaguman.'
+          },
+          {
+            type: 'Congratulation Note',
+            passage: 'Congratulations on your graduation from elementary school, Bima! Best wishes for your new journey in junior high school.',
+            q: 'Choose the correct preposition: "Congratulations ___ your graduation!"',
+            opts: ['in', 'at', 'on', 'to'],
+            ans: 2,
+            exp: 'Pasangan kata yang tepat adalah "Congratulations on...".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Raka: "My team won the beach volleyball match!"\nBima: "Awesome! You guys deserved it. Congrats!"',
+            q: 'What is the short informal word for "Congratulations" in the dialog?',
+            opts: ['Awesome', 'Congrats', 'Deserved', 'Match'],
+            ans: 1,
+            exp: '"Congrats" adalah bentuk singkat santai dari "Congratulations".'
+          },
+          {
+            type: 'Short Card',
+            passage: 'Dear Uncle Tom,\nWarmest congratulations on your new boat! May every trip across the sea be safe and joyful.',
+            q: 'What is being celebrated?',
+            opts: ['Uncle Tom’s new boat', 'A new car', 'A birthday party', 'A rainy day'],
+            ans: 0,
+            exp: 'Tertulis: "Warmest congratulations on your new boat!"'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Lina: "Congratulations on becoming the class captain, Sari!"\nSari: "Thank you, Lina. I really appreciate your support."',
+            q: 'How should we respond when someone congratulates us?',
+            opts: ['Thank you', 'Congratulations too', 'Go away', 'I don’t care'],
+            ans: 0,
+            exp: 'Respons yang paling tepat saat diberi selamat adalah mengucapkan terima kasih ("Thank you").'
+          },
+          {
+            type: 'Short Announcement',
+            passage: 'Big applause to Class 5B for winning the Cleanest Classroom Award this month! Keep up the great work!',
+            q: 'What does "Keep up the great work!" express?',
+            opts: ['Encouragement and praise', 'Warning', 'Apology', 'Refusal'],
+            ans: 0,
+            exp: 'Ungkapan ini memberi semangat agar prestasi baik terus dipertahankan.'
+          }
+        ]
+      },
+      {
+        id: 'comparison',
+        title: 'Kalimat Perbandingan (Comparison)',
+        icon: '⚖️',
+        color: 'from-sky-400 to-teal-500',
+        desc: 'Perbandingan: positive, comparative (-er/more), superlative (-est/most).',
+        questions: [
+          {
+            type: 'Descriptive Text',
+            passage: 'A blue whale is much bigger than a dolphin. In fact, the blue whale is the biggest animal on Earth!',
+            q: 'Which word is the superlative form in the passage?',
+            opts: ['big', 'bigger', 'biggest', 'than'],
+            ans: 2,
+            exp: 'Superlative (paling) memakai akhiran "-est": "the biggest".'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'A clownfish is smaller than a sea turtle, but it is very fast when hiding inside sea anemones.',
+            q: 'Choose the correct comparative form: "A clownfish is ___ than a sea turtle."',
+            opts: ['small', 'smaller', 'smallest', 'more small'],
+            ans: 1,
+            exp: 'Perbandingan dua hal (comparative) dengan kata pendek memakai "-er + than".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Lina thinks jellyfish are more colorful than gray rocks, and coral reefs are the most beautiful places in the sea.',
+            q: 'Why does the text use "more colorful" instead of "colorfuller"?',
+            opts: ['Because "colorful" is a long adjective (more than 2 syllables).', 'Because it is past tense.', 'Because it is a noun.', 'Because it is plural.'],
+            ans: 0,
+            exp: 'Kata sifat panjang menggunakan "more + adj" untuk comparative dan "the most + adj" untuk superlative.'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'Bima’s starfish drawing is as cute as Lina’s drawing. Both of them used bright pink and yellow crayons.',
+            q: 'What does "as cute as" show?',
+            opts: ['Equal comparison (sama imutnya)', 'One is uglier', 'One is the cutest', 'Past action'],
+            ans: 0,
+            exp: 'Pola "as + adjective + as" menyatakan tingkat yang sama (positive degree).'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'Among all the sea creatures in the aquarium, the dolphin is the most intelligent. It can learn many clever tricks quickly.',
+            q: 'Which phrase is a superlative degree?',
+            opts: ['the most intelligent', 'more intelligent', 'as intelligent as', 'very clever'],
+            ans: 0,
+            exp: '"the most intelligent" berarti "yang paling cerdas".'
+          },
+          {
+            type: 'Short Dialog',
+            passage: 'Raka: "Which beach is cleaner, Sunny Beach or Coral Beach?"\nSari: "Coral Beach is cleaner than Sunny Beach because visitors always use the trash bins."',
+            q: 'Complete the sentence: "Coral Beach is ___ than Sunny Beach."',
+            opts: ['clean', 'cleaner', 'cleanest', 'most clean'],
+            ans: 1,
+            exp: 'Ada kata "than" sehingga memakai bentuk comparative "cleaner".'
+          },
+          {
+            type: 'Science Fact',
+            passage: 'The ocean water in the tropical zone is warmer than the water near the North Pole. The Arctic Ocean is the coldest ocean.',
+            q: 'Which ocean is the coldest according to the text?',
+            opts: ['The tropical ocean', 'The Arctic Ocean', 'The warm pool', 'The river'],
+            ans: 1,
+            exp: 'Tertulis jelas: "The Arctic Ocean is the coldest ocean."'
+          },
+          {
+            type: 'Short Story',
+            passage: 'My new swimming goggles are better than my old ones because they do not leak at all!',
+            q: 'What is "better" the comparative form of?',
+            opts: ['bad', 'good', 'big', 'fast'],
+            ans: 1,
+            exp: '"good" adalah kata sifat tidak beraturan: good - better - the best.'
+          },
+          {
+            type: 'Descriptive Text',
+            passage: 'The Pacific Ocean is deeper than the Indian Ocean. Actually, it is the deepest ocean on our planet.',
+            q: 'Choose the right superlative: "The Pacific Ocean is the ___ ocean."',
+            opts: ['deep', 'deeper', 'deepest', 'more deep'],
+            ans: 2,
+            exp: 'Bentuk superlative dari "deep" adalah "deepest".'
+          },
+          {
+            type: 'Short Story',
+            passage: 'Learning English through this underwater game is more exciting than just memorizing long word lists!',
+            q: 'Which comparison structure is used in the sentence?',
+            opts: ['more + adjective + than', 'as + adjective + as', 'the + adjective-est', 'verb + -ed'],
+            ans: 0,
+            exp: '"more exciting than" membandingkan dua hal dengan kata sifat panjang.'
+          }
+        ]
+      }
+    ];
+
+    // =====================================================
+    // 5. QUIZ STATE & NAVIGATION
+    // =====================================================
+    let currentQuestions = [];
+    let currentCategoryTitle = '';
+    let currentCategoryIcon = '🌊';
+    let currentMode = 'single'; // 'single' | 'all'
+    let currentCategoryId = null;
+    let currentIndex = 0;
+    let correctCount = 0;
+    let answered = false;
+
+    const praiseMessages = [
+      'Hebat banget! Lina & Bima tepuk tangan untukmu! 🎉',
+      'Keren! Jawabanmu benar, lanjut terus ya! 🌟',
+      'Pintar sekali! Ikan-ikan di laut ikut senang! 🐠',
+      'Mantap! Kamu jago Bahasa Inggris! 🏆'
+    ];
+    const encourageMessages = [
+      'Tidak apa-apa! Yuk lihat jawaban hijau yang benar untuk belajar 💪',
+      'Hampir tepat! Tetap semangat ya bareng Lina & Bima! 🌊',
+      'Jangan menyerah, kesalahan membantu kita makin pintar! ✨'
+    ];
+
+    function renderCategories() {
+      const container = document.getElementById('category-cards');
+      container.innerHTML = '';
+      quizCategories.forEach((cat, idx) => {
+        const card = document.createElement('button');
+        card.onclick = () => startCategory(cat.id);
+        card.className = 'btn-bubble glass-card rounded-3xl p-5 text-left flex flex-col gap-3 hover:scale-[1.02] transition-transform cursor-pointer';
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${cat.color} text-white text-2xl flex items-center justify-center shadow">
+              ${cat.icon}
+            </div>
+            <span class="bg-sky-100 text-sky-800 font-title font-bold text-xs px-3 py-1 rounded-full">
+              Tema ${idx + 1} • 10 Soal
+            </span>
+          </div>
+          <div>
+            <h3 class="font-title font-bold text-lg text-slate-900 leading-snug">${cat.title}</h3>
+            <p class="text-slate-600 text-xs sm:text-sm font-semibold mt-1">${cat.desc}</p>
+          </div>
+          <div class="mt-auto pt-1 flex items-center justify-between text-sky-700 font-title font-bold text-sm">
+            <span>Mulai Kuis</span>
+            <span>▶️</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function showView(viewId) {
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('quiz-view').classList.add('hidden');
+      document.getElementById('result-view').classList.add('hidden');
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      showView('home-view');
+    }
+
+    function startCategory(catId) {
+      const cat = quizCategories.find(c => c.id === catId);
+      if (!cat) return;
+      currentMode = 'single';
+      currentCategoryId = catId;
+      currentCategoryTitle = cat.title;
+      currentCategoryIcon = cat.icon;
+      currentQuestions = cat.questions.map(q => ({ ...q, themeTitle: cat.title }));
+      beginQuiz();
+    }
+
+    function startAllMode() {
+      currentMode = 'all';
+      currentCategoryId = null;
+      currentCategoryTitle = 'Semua Tema (110 Soal)';
+      currentCategoryIcon = '🏆';
+      currentQuestions = [];
+      quizCategories.forEach(cat => {
+        cat.questions.forEach(q => {
+          currentQuestions.push({ ...q, themeTitle: cat.title });
+        });
+      });
+      beginQuiz();
+    }
+
+    function replayCurrent() {
+      if (currentMode === 'all') startAllMode();
+      else startCategory(currentCategoryId);
+    }
+
+    function beginQuiz() {
+      currentIndex = 0;
+      correctCount = 0;
+      answered = false;
+      document.getElementById('quiz-cat-icon').textContent = currentCategoryIcon;
+      document.getElementById('quiz-cat-title').textContent = currentCategoryTitle;
+      showView('quiz-view');
+      renderQuestion();
+    }
+
+    function calcScore() {
+      if (currentQuestions.length === 0) return 0;
+      return Math.round((correctCount / currentQuestions.length) * 100);
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById('quiz-progress-text').textContent = `Soal ${currentIndex + 1} / ${total}`;
+      document.getElementById('quiz-correct-count').textContent = correctCount;
+      document.getElementById('quiz-score-now').textContent = calcScore();
+      document.getElementById('quiz-progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById('q-text-type').textContent = `📖 ${q.type}`;
+      document.getElementById('q-theme-badge').textContent = q.themeTitle;
+      document.getElementById('q-passage').textContent = q.passage;
+      document.getElementById('q-question').textContent = `${currentIndex + 1}. ${q.q}`;
+
+      document.getElementById('mascot-speech').textContent = 'Baca teksnya dengan teliti ya! Lina dan Bima yakin kamu pasti bisa! 🌟';
+      const mascotWrap = document.getElementById('quiz-mascot-wrap');
+      mascotWrap.classList.remove('mascot-happy', 'mascot-oops');
+
+      const optsContainer = document.getElementById('q-options');
+      optsContainer.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+      q.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `opt-btn-${idx}`;
+        btn.className = 'btn-bubble w-full text-left bg-white hover:bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 font-bold text-slate-800 flex items-center gap-3 cursor-pointer';
+        btn.innerHTML = `
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-title font-bold flex items-center justify-center text-base">${labels[idx]}</span>
+          <span class="flex-1 text-sm sm:text-base">${optText}</span>
+          <span id="opt-mark-${idx}" class="text-xl shrink-0"></span>
+        `;
+        btn.onclick = () => selectAnswer(idx);
+        optsContainer.appendChild(btn);
+      });
+
+      document.getElementById('q-explanation-box').classList.add('hidden');
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.classList.add('hidden');
+      document.getElementById('next-btn-label').textContent =
+        currentIndex === total - 1 ? 'Lihat Nilai Akhir' : 'Soal Berikutnya';
+    }
+
+    function selectAnswer(selectedIdx) {
+      if (answered) return;
+      answered = true;
+      const q = currentQuestions[currentIndex];
+      const isCorrect = selectedIdx === q.ans;
+      const mascotWrap = document.getElementById('quiz-mascot-wrap');
+      const speech = document.getElementById('mascot-speech');
+      const expBox = document.getElementById('q-explanation-box');
+      const fbTitle = document.getElementById('q-feedback-title');
+      const expText = document.getElementById('q-explanation-text');
+
+      for (let i = 0; i < q.opts.length; i++) {
+        const btn = document.getElementById(`opt-btn-${i}`);
+        const mark = document.getElementById(`opt-mark-${i}`);
+        btn.disabled = true;
+        if (i === q.ans) {
+          btn.classList.add('opt-correct');
+          mark.textContent = '✅';
+        } else if (i === selectedIdx && !isCorrect) {
+          btn.classList.add('opt-wrong');
+          mark.textContent = '❌';
+        } else {
+          btn.classList.add('opt-dim');
+        }
+      }
+
+      if (isCorrect) {
+        correctCount++;
+        playSound('correct');
+        mascotWrap.classList.add('mascot-happy');
+        speech.textContent = praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
+        expBox.className = 'rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-300 space-y-1';
+        fbTitle.className = 'font-title font-bold text-base sm:text-lg text-emerald-700';
+        fbTitle.textContent = '🎉 Jawaban Kamu BENAR!';
+      } else {
+        playSound('wrong');
+        mascotWrap.classList.add('mascot-oops');
+        speech.textContent = encourageMessages[Math.floor(Math.random() * encourageMessages.length)];
+        expBox.className = 'rounded-2xl p-4 border-2 bg-rose-50 border-rose-300 space-y-1';
+        fbTitle.className = 'font-title font-bold text-base sm:text-lg text-rose-700';
+        fbTitle.textContent = '😅 Kurang Tepat — Lihat kotak HIJAU untuk jawaban benar!';
+      }
+
+      expText.textContent = `Penjelasan: ${q.exp}`;
+      document.getElementById('quiz-correct-count').textContent = correctCount;
+      document.getElementById('quiz-score-now').textContent = calcScore();
+      document.getElementById('next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const total = currentQuestions.length;
+      const wrong = total - correctCount;
+      const score = calcScore();
+
+      document.getElementById('result-category-name').textContent = `${currentCategoryIcon} ${currentCategoryTitle}`;
+      document.getElementById('result-score').textContent = score;
+      document.getElementById('result-total').textContent = total;
+      document.getElementById('result-correct').textContent = correctCount;
+      document.getElementById('result-wrong').textContent = wrong;
+
+      let emoji = '🎉';
+      let headline = 'Luar Biasa!';
+      let message = 'Sempurna! Nilai 100! Lina, Bima, dan seluruh ikan di laut ikut bersorak untukmu! 🏆🌊';
+
+      if (score === 100) {
+        emoji = '👑';
+        headline = 'SEMPURNA! SKOR 100!';
+        launchConfetti();
+        playSound('win');
+      } else if (score >= 80) {
+        emoji = '🌟';
+        headline = 'Hebat Sekali!';
+        message = 'Nilaimu sangat bagus! Sedikit lagi menuju nilai 100 sempurna! Terus semangat ya! 🐬';
+        launchConfetti();
+        playSound('win');
+      } else if (score >= 60) {
+        emoji = '😊';
+        headline = 'Bagus, Tetap Semangat!';
+        message = 'Kamu sudah berusaha dengan baik! Coba main lagi supaya nilaimu makin tinggi ya! 🐠';
+        playSound('correct');
+      } else {
+        emoji = '💪';
+        headline = 'Ayo Coba Lagi!';
+        message = 'Jangan sedih ya! Lina dan Bima siap menemanimu belajar sampai bisa dapat 100! 🐚';
+        playSound('correct');
+      }
+
+      document.getElementById('result-emoji').textContent = emoji;
+      document.getElementById('result-headline').textContent = headline;
+      document.getElementById('result-message').textContent = message;
+      showView('result-view');
+    }
+
+    // Initialize App
+    window.onload = () => {
+      spawnBubbles();
+      renderCategories();
+    };
+  </script>
+</body>
+</html>
